@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Yash Jadhav — aspiring Data Analyst with training in Python, Data Science, Artificial Intelligence and Machine Learning.">
+  <title>Yash Jadhav | Data & AI Portfolio</title>
+
+  <!-- Bootstrap 5 is the only external dependency. All custom styling and behavior are included below. -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* ---------- Theme tokens ---------- */
+    :root {
+      color-scheme: light;
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-2: #edf2fa;
+      --text: #172238;
+      --muted: #65728a;
+      --line: rgba(30, 52, 87, .12);
+      --accent: #536dfe;
+      --accent-2: #12a89d;
+      --shadow: 0 18px 50px rgba(27, 45, 82, .09);
+      --nav-bg: rgba(246, 248, 252, .88);
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0c1220;
+      --surface: #141e30;
+      --surface-2: #1b2940;
+      --text: #edf2ff;
+      --muted: #a6b2c8;
+      --line: rgba(210, 224, 255, .13);
+      --accent: #8b9aff;
+      --accent-2: #55d4c8;
+      --shadow: 0 18px 50px rgba(0, 0, 0, .24);
+      --nav-bg: rgba(12, 18, 32, .88);
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+      transition: background .25s ease, color .25s ease;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-2); }
+    .navbar {
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
+    .navbar-brand { color: var(--text); font-weight: 800; letter-spacing: -.04em; }
+    .navbar .nav-link { color: var(--muted); font-weight: 600; font-size: .92rem; }
+    .navbar .nav-link:hover, .navbar .nav-link:focus { color: var(--accent); }
+    .navbar-toggler { border-color: var(--line); }
+    .navbar-toggler:focus { box-shadow: 0 0 0 .2rem color-mix(in srgb, var(--accent) 25%, transparent); }
+    .navbar-toggler-icon { filter: var(--toggler-filter, none); }
+    [data-theme="dark"] .navbar-toggler-icon { filter: invert(1); }
+
+    .theme-btn, .menu-btn {
+      border: 1px solid var(--line);
+      color: var(--text);
+      background: var(--surface);
+      border-radius: 999px;
+      padding: .48rem .8rem;
+      font-weight: 650;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .section { padding: 5.5rem 0; }
+    .section-kicker {
+      color: var(--accent-2);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .section-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 850; letter-spacing: -.055em; }
+    .section-lead { color: var(--muted); max-width: 680px; }
+    .hero {
+      min-height: min(780px, 100svh);
+      display: flex;
+      align-items: center;
+      padding: 8.5rem 0 5rem;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(2px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero::before {
+      width: 390px; height: 390px; right: -120px; top: 8%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--accent) 18%, transparent), transparent 68%);
+    }
+    .hero::after {
+      width: 330px; height: 330px; left: -150px; bottom: -15%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--accent-2) 15%, transparent), transparent 70%);
+    }
+    .hero .container { position: relative; z-index: 1; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: .55rem;
+      color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+      border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+      border-radius: 999px; padding: .45rem .85rem; font-size: .84rem; font-weight: 750;
+    }
+    .hero h1 {
+      font-size: clamp(3rem, 8vw, 6.2rem);
+      line-height: .98; letter-spacing: -.075em; font-weight: 900; margin: 1.35rem 0 1rem;
+    }
+    .gradient-text {
+      background: linear-gradient(110deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero-copy { max-width: 650px; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.2rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+    .btn-main, .btn-outline {
+      border-radius: 999px; padding: .8rem 1.25rem; font-weight: 750;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn-main { color: #fff; background: linear-gradient(110deg, #536dfe, #12a89d); border: 0; box-shadow: 0 10px 24px rgba(83,109,254,.22); }
+    .btn-main:hover { color: #fff; transform: translateY(-3px); box-shadow: 0 15px 30px rgba(83,109,254,.3); }
+    .btn-outline { color: var(--text); border: 1px solid var(--line); background: var(--surface); }
+    .btn-outline:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-3px); }
+    .photo-wrap {
+      width: min(310px, 70vw); aspect-ratio: 1; margin: 2rem auto 0;
+      padding: 10px; border-radius: 50%;
+      background: linear-gradient(140deg, var(--accent), var(--accent-2));
+      box-shadow: var(--shadow);
+    }
+    .profile-photo {
+      width: 100%; height: 100%; display: block; object-fit: cover;
+      border-radius: 50%; border: 5px solid var(--surface); background: var(--surface-2);
+    }
+    .initials {
+      width: 100%; height: 100%; display: none; place-items: center;
+      border-radius: 50%; border: 5px solid var(--surface);
+      color: var(--text); background: var(--surface-2);
+      font-size: 4rem; font-weight: 900; letter-spacing: -.08em;
+    }
+    .surface-card {
+      height: 100%; background: var(--surface); border: 1px solid var(--line);
+      border-radius: 22px; padding: 1.5rem; box-shadow: var(--shadow);
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .surface-card:hover { transform: translateY(-6px); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: 0 22px 48px rgba(27,45,82,.13); }
+    .about-copy { color: var(--muted); }
+    .info-line { display: flex; gap: .75rem; align-items: flex-start; color: var(--muted); margin: .6rem 0; overflow-wrap: anywhere; }
+    .info-line strong { color: var(--text); min-width: 100px; }
+    .skill-group h3, .project-card h3, .timeline-card h3, .cert-card h3 { font-size: 1.08rem; font-weight: 800; }
+    .skill-group p { color: var(--muted); margin: 0; }
+    .skill-icon {
+      display: inline-grid; place-items: center; width: 42px; height: 42px;
+      border-radius: 13px; background: var(--surface-2); color: var(--accent); font-weight: 900; margin-bottom: 1rem;
+    }
+    .tag {
+      display: inline-block; margin: .2rem .18rem .2rem 0; padding: .28rem .65rem;
+      border-radius: 999px; color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+      border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+      font-size: .78rem; font-weight: 700;
+    }
+    .project-card { display: flex; flex-direction: column; }
+    .project-card p { color: var(--muted); flex-grow: 1; }
+    .project-number { color: var(--accent-2); font-size: .78rem; font-weight: 850; letter-spacing: .14em; }
+    .project-links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.25rem; }
+    .small-link {
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid var(--line); border-radius: 999px; padding: .52rem .85rem;
+      font-size: .84rem; font-weight: 750; color: var(--text);
+    }
+    .small-link.primary { background: var(--accent); color: white; border-color: var(--accent); }
+    .small-link:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); }
+    .small-link.primary:hover { color: white; background: var(--accent-2); border-color: var(--accent-2); }
+    .timeline { border-left: 2px solid var(--line); padding-left: 1.35rem; margin-left: .5rem; }
+    .timeline-card { position: relative; }
+    .timeline-card::before {
+      content: ""; position: absolute; width: 12px; height: 12px; border-radius: 50%;
+      left: -1.82rem; top: .45rem; background: var(--accent-2); box-shadow: 0 0 0 5px var(--bg);
+    }
+    .muted { color: var(--muted); }
+    .contact-card { text-align: center; }
+    .contact-email { font-size: clamp(1.1rem, 3vw, 1.55rem); font-weight: 800; overflow-wrap: anywhere; }
+    footer { padding: 1.7rem 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+    @media (max-width: 767.98px) {
+      .section { padding: 4.3rem 0; }
+      .hero { min-height: auto; padding-top: 7.5rem; text-align: center; }
+      .hero-actions { justify-content: center; }
+      .hero-copy { margin-inline: auto; }
+      .photo-wrap { margin-top: 3rem; }
+      .navbar-collapse { padding: .8rem 0 1rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Main navigation -->
+  <nav class="navbar navbar-expand-lg fixed-top" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand" href="#home">YJ<span class="gradient-text">.</span></a>
+      <div class="d-flex align-items-center gap-2 order-lg-3">
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch color theme" title="Toggle light and dark theme">◐</button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+      <div class="collapse navbar-collapse order-lg-2" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+          <li class="nav-item"><a class="nav-link" href="#certifications">Certifications</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <header class="hero" id="home">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-8">
+            <span class="eyebrow">Python · Data Science · AI &amp; ML</span>
+            <h1>Yash<br><span class="gradient-text">Jadhav.</span></h1>
+            <h2 class="h4 fw-bold mb-3">Aspiring Data Analyst | Python &amp; Data Science Fresher</h2>
+            <p class="hero-copy">BBA (Computer Applications) graduate with foundational training in Data Science, Artificial Intelligence and Machine Learning. Interested in applying analytical thinking and practical Python skills to data-focused work.</p>
+            <div class="hero-actions">
+              <a class="btn btn-main" href="#projects">Explore Projects <span aria-hidden="true">↗</span></a>
+              <a class="btn btn-outline" href="#contact">Get in touch</a>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="photo-wrap">
+              <!-- Rename your image to photo.jpg and place it in the same folder as index.html, or edit the src below. -->
+              <img class="profile-photo" id="profilePhoto" src="photo.jpg" alt="Yash Jadhav profile photo">
+              <div class="initials" id="profileInitials" aria-label="Yash Jadhav initials">YJ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-5 reveal">
+            <span class="section-kicker">A little about me</span>
+            <h2 class="section-title mt-2">Curious by nature.<br><span class="gradient-text">Data driven.</span></h2>
+          </div>
+          <div class="col-lg-7 reveal">
+            <div class="surface-card">
+              <p class="about-copy mb-4">BBA (Computer Applications) graduate with foundational training in Data Science, Artificial Intelligence and Machine Learning. Familiar with Python, NumPy, Pandas and Matplotlib through hands-on practice in data handling and visualization. Seeking an entry-level opportunity to apply analytical thinking, strengthen technical skills and contribute to data-focused work.</p>
+              <div class="info-line"><strong>Location</strong><span>Pune, Maharashtra</span></div>
+              <div class="info-line"><strong>Email</strong><a href="mailto:jadhavyash771@gmail.com">jadhavyash771@gmail.com</a></div>
+              <div class="info-line"><strong>Phone</strong><a href="tel:+917666798697">+91 7666798697</a></div>
+              <div class="info-line"><strong>LinkedIn</strong><span>Profile referenced in resume; URL not provided.</span></div>
+              <div class="info-line"><strong>GitHub</strong><span>Profile referenced in resume; URL not provided.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="text-center mb-5 reveal">
+          <span class="section-kicker">What I work with</span>
+          <h2 class="section-title mt-2">Technical <span class="gradient-text">Skills</span></h2>
+          <p class="section-lead mx-auto">Skills and tools listed in my resume.</p>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-6 col-lg-4 reveal">
+            <article class="surface-card skill-group">
+              <span class="skill-icon">Py</span>
+              <h3>Programming</h3>
+              <p>Python</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal">
+            <article class="surface-card skill-group">
+              <span class="skill-icon">∑</span>
+              <h3>Libraries</h3>
+              <p>NumPy, Pandas, Matplotlib</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal">
+            <article class="surface-card skill-group">
+              <span class="skill-icon">▥</span>
+              <h3>Data Analysis</h3>
+              <p>Basic data manipulation, Series and DataFrame operations, data visualization</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-6 reveal">
+            <article class="surface-card skill-group">
+              <span class="skill-icon">⌘</span>
+              <h3>Tools &amp; Databases</h3>
+              <p>MySQL, Git &amp; GitHub, Jupyter Notebook, Anaconda Navigator, PyCharm</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-6 reveal">
+            <article class="surface-card skill-group">
+              <span class="skill-icon">✦</span>
+              <h3>Professional Skills</h3>
+              <p>Problem-solving, communication, teamwork, willingness to learn</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="mb-5 reveal">
+          <span class="section-kicker">Selected work</span>
+          <h2 class="section-title mt-2">Projects that <span class="gradient-text">solve problems.</span></h2>
+          <p class="section-lead">Web applications described in my resume, with their original project URLs.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-4 reveal">
+            <article class="surface-card project-card">
+              <span class="project-number">PROJECT 01</span>
+              <h3 class="mt-3">Real Estate Price Predictor</h3>
+              <p>A web application that estimates property prices using property size, number of bedrooms and bathrooms, house age and distance from the city center.</p>
+              <div><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Machine Learning</span></div>
+              <div class="project-links">
+                <a class="small-link primary" href="https://yashjadhav.pythonanywhere.com/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-4 reveal">
+            <article class="surface-card project-card">
+              <span class="project-number">PROJECT 02</span>
+              <h3 class="mt-3">Crop Predictor (AgriSmart AI)</h3>
+              <p>A crop recommendation web application that uses soil nutrient values (N, P, K), temperature, humidity, soil pH and rainfall as inputs to generate a crop prediction.</p>
+              <div><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Machine Learning</span></div>
+              <div class="project-links">
+                <a class="small-link primary" href="https://deepjadhav.pythonanywhere.com/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-4 reveal">
+            <article class="surface-card project-card">
+              <span class="project-number">PROJECT 03</span>
+              <h3 class="mt-3">AI Roadmap Generator</h3>
+              <p>A web application that creates a personalized learning roadmap based on the user's learning topic, preferred duration and current skill level.</p>
+              <div><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Google Gemini API</span></div>
+              <div class="project-links">
+                <a class="small-link primary" href="https://yashjadhav06.pythonanywhere.com/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-5 reveal">
+            <span class="section-kicker">Career journey</span>
+            <h2 class="section-title mt-2">Experience</h2>
+            <p class="section-lead">The supplied resume does not list employment or internship experience.</p>
+          </div>
+          <div class="col-lg-7 reveal">
+            <div class="surface-card">
+              <p class="mb-0 muted">No professional experience details were included in the resume provided.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="section" id="education">
+      <div class="container">
+        <div class="mb-5 reveal">
+          <span class="section-kicker">Academic background</span>
+          <h2 class="section-title mt-2">Education</h2>
+        </div>
+        <div class="timeline">
+          <article class="surface-card timeline-card mb-4 reveal">
+            <span class="project-number">2026</span>
+            <h3 class="mt-2">Bachelor of Business Administration (Computer Applications) — BBA (CA)</h3>
+            <p class="muted mb-1">Haribhai V. Desai College of Commerce, Arts and Science</p>
+            <p class="muted mb-1">Savitribai Phule Pune University</p>
+            <strong>CGPA: 6.02</strong>
+          </article>
+          <article class="surface-card timeline-card mb-4 reveal">
+            <span class="project-number">2021</span>
+            <h3 class="mt-2">Higher Secondary Certificate (Class XII)</h3>
+            <p class="muted mb-1">Modern College of Arts, Science &amp; Commerce</p>
+            <strong>72.67%</strong>
+          </article>
+          <article class="surface-card timeline-card reveal">
+            <span class="project-number">2019</span>
+            <h3 class="mt-2">Secondary School Certificate (Class X)</h3>
+            <p class="muted mb-1">Pragatti English Medium School</p>
+            <strong>54.40%</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications -->
+    <section class="section" id="certifications">
+      <div class="container">
+        <div class="mb-5 reveal">
+          <span class="section-kicker">Learning &amp; development</span>
+          <h2 class="section-title mt-2">Training &amp; <span class="gradient-text">Certification</span></h2>
+        </div>
+        <div class="row">
+          <div class="col-lg-8 reveal">
+            <article class="surface-card cert-card">
+              <span class="skill-icon">✧</span>
+              <h3>Data Science in Artificial Intelligence &amp; Machine Learning</h3>
+              <p class="muted mb-2">CJC Data Science by Kunal Sir</p>
+              <p class="mb-0">Certificate: Data Science in AI &amp; ML. Foundational learning and practice in Python, NumPy, Pandas and Matplotlib.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="surface-card contact-card reveal py-5 px-3 px-md-5">
+          <span class="section-kicker">Let's connect</span>
+          <h2 class="section-title mt-2">Have an opportunity<br><span class="gradient-text">or a project in mind?</span></h2>
+          <p class="section-lead mx-auto mt-3">I am seeking an entry-level opportunity to apply analytical thinking, strengthen technical skills and contribute to data-focused work.</p>
+          <a class="contact-email d-inline-block my-3" href="mailto:jadhavyash771@gmail.com">jadhavyash771@gmail.com</a>
+          <p class="muted mb-4"><a href="tel:+917666798697">+91 7666798697</a> · Pune, Maharashtra</p>
+          <a class="btn btn-main" href="mailto:jadhavyash771@gmail.com">Email me ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container d-flex flex-column flex-sm-row justify-content-between gap-2">
+      <span>© <span id="year"></span> Yash Jadhav</span>
+      <span>Built with HTML, CSS &amp; JavaScript.</span>
+    </div>
+  </footer>
+
+  <!-- Bootstrap bundle provides the responsive mobile navigation behavior. -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ---------- Theme: saved preference wins; otherwise follow the operating system ----------
+    (() => {
+      const root = document.documentElement;
+      const themeButton = document.getElementById('themeToggle');
+      const savedTheme = localStorage.getItem('portfolio-theme');
+      const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        themeButton.textContent = theme === 'dark' ? '☼' : '◐';
+        themeButton.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      }
+
+      applyTheme(savedTheme || (systemPrefersDark ? 'dark' : 'light'));
+
+      themeButton.addEventListener('click', () => {
+        const nextTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(nextTheme);
+        localStorage.setItem('portfolio-theme', nextTheme);
+      });
+
+      // If no manual preference has been saved, keep following system theme changes.
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+        if (!localStorage.getItem('portfolio-theme')) applyTheme(event.matches ? 'dark' : 'light');
+      });
+    })();
+
+    // ---------- Photo fallback: display initials if photo.jpg is missing ----------
+    (() => {
+      const photo = document.getElementById('profilePhoto');
+      const initials = document.getElementById('profileInitials');
+      photo.addEventListener('error', () => {
+        photo.style.display = 'none';
+        initials.style.display = 'grid';
+      });
+    })();
+
+    // ---------- Reveal sections as they enter the viewport ----------
+    (() => {
+      const items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(item => item.classList.add('visible'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      items.forEach(item => observer.observe(item));
+    })();
+
+    // ---------- Close the mobile menu after choosing a section ----------
+    document.querySelectorAll('#mainNav .nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        const nav = document.getElementById('mainNav');
+        if (nav.classList.contains('show') && window.bootstrap) {
+          window.bootstrap.Collapse.getOrCreateInstance(nav).hide();
+        }
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
